@@ -1,0 +1,58 @@
+# Vending Machine Program
+# product identification code 
+products = {
+    "A1": {"name": "Chips", "price": 1.50, "stock": 5},
+    "A2": {"name": "Soda", "price": 2.00, "stock": 3},
+    "A3": {"name": "Candy", "price": 1.00, "stock": 4}
+}
+
+# display menu and vending machine loop 
+def display_menu():
+    print("\n===== VENDING MACHINE MENU =====")
+    for code, item in products.items():
+        print(f"{code}: {item['name']} - ${item['price']} ({item['stock']} left)")
+    print("================================\n")
+
+# Choosing product 
+while True:
+    display_menu()
+# Get user input 
+    choice = input("Please select a product (or 'Q' to quit): ").upper()
+    if choice == "Q":
+        print("Thank you for using the vending machine! 🎉")
+        break
+
+    if choice not in products:
+        print(" Invalid selection. Try again.")
+        continue
+
+    product = products[choice]
+# Product stock code 
+    if product["stock"] <= 0:
+        print("Sorry, Out of stock. Please choose another item.")
+        continue
+
+    price = product["price"]
+    print(f"You selected {product['name']} which costs ${price}")
+# Get money input 
+    money_inserted = 0.0
+    while money_inserted < price:
+        try:
+            add = float(input(f"Insert money (${price - money_inserted:.2f} remaining): "))
+            if add <= 0:
+                print("❌ Please insert a positive amount.")
+                continue
+            money_inserted += add
+        except ValueError:
+            print("❌ Invalid input. Please insert valid money.")
+# Give change 
+    change = money_inserted - price
+
+    print(f"\n✔ Dispensing {product['name']}...")
+    product["stock"] -= 1
+
+
+    if change > 0:
+        print(f"💰 Returning change: ${change:.2f}")
+
+    print("🎉 Thank you for your purchase!!!\n")
